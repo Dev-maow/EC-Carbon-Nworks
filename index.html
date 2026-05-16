@@ -8,11 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Roboto+Mono&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
-
+<script src="https://cdn.tailwindcss.com"></script>
 
 <style>
-    .header {
+  .header {
     font-family: 'Fredoka One', cursive;
     width: 100%;
     text-align: center;
@@ -39,9 +38,9 @@
     opacity: 0;
     transition: opacity 1s ease;
   }
-      .modal-font {
-      font-family: 'Montserrat', sans-serif;
-    }
+  .modal-font {
+    font-family: 'Montserrat', sans-serif;
+  }
   body.loaded {
     opacity: 1;
   }
@@ -152,15 +151,13 @@
     background: #fff;
     color: #000;
   }
-.back {
-  background: #fff;
-  color: #000;
-  transform: rotateY(180deg);
-  text-align: center;
-  justify-content: center;
-}
-
-
+  .back {
+    background: #fff;
+    color: #000;
+    transform: rotateY(180deg);
+    text-align: center;
+    justify-content: center;
+  }
   .front img {
     width: 100%;
     height: 235px;
@@ -188,21 +185,21 @@
     margin: 0 0 1.5rem 0;
     line-height: 1.3;
   }
-.back button {
-  background: #000;       /* Black background */
-  color: #fff;            /* White text */
-  border: none;
-  padding: 0.7rem 2.5rem;
-  border-radius: 30px;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: background 0.3s, color 0.3s;
-}
-.back button:hover {
-  background: #555;       /* Slightly lighter black on hover */
-  color: #fff;
-}
+  .back button {
+    background: #000;
+    color: #fff;
+    border: none;
+    padding: 0.7rem 2.5rem;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.3s, color 0.3s;
+  }
+  .back button:hover {
+    background: #555;
+    color: #fff;
+  }
   .star-bottom-center {
     position: fixed;
     bottom: 20px;
@@ -435,14 +432,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    z-index: 9999; /* just below modal (z-50) */
+    z-index: 9999;
     cursor: pointer;
   }
-
   .chat-bubble i {
     font-size: 1.5rem;
   }
-
   @media (max-width: 640px) {
     .chat-bubble {
       width: 48px;
@@ -450,62 +445,67 @@
       bottom: 16px;
       right: 16px;
     }
-
     .chat-bubble i {
       font-size: 1.25rem;
     }
   }
-
-
 </style>
 
 <script>
-  // Flood overlay animation logic
+  // Flood overlay animation logic using sessionStorage
   const overlay = document.getElementById('flood-overlay');
-  const logoImgSrc = 'img/1.png'; 
-  const numLogos = 500;
-  const logos = [];
-
-  function createLogo(index) {
-    const logo = document.createElement('div');
-    logo.classList.add('flood-logo');
-    logo.style.left = Math.random() * 100 + 'vw';
-    logo.style.top = Math.random() * 100 + 'vh';
-    const size = 50 + Math.random() * 50;
-    logo.style.width = size + 'px';
-    logo.style.height = size + 'px';
-
-    const img = document.createElement('img');
-    img.src = logoImgSrc;
-    img.style.width = '100%';
-    img.style.height = '100%';
-    img.style.objectFit = 'contain';
-    img.alt = 'Logo';
-
-    logo.appendChild(img);
-
-    logo.style.animation = `fadeScaleIn 1.5s forwards`;
-    logo.style.animationDelay = (index * 0.02) + 's';
-    overlay.appendChild(logo);
-    return logo;
-  }
-
-  for (let i = 0; i < numLogos; i++) {
-    logos.push(createLogo(i));
-  }
-
-  // After fade-in, start fade-out
-  setTimeout(() => {
-    logos.forEach((logo, i) => {
-      logo.style.animation = `fadeOut 1s forwards`;
-      logo.style.animationDelay = (i * 0.01) + 's';
-    });
-  }, 2500);
-
-  // After fade-out, hide overlay to reveal page content
-  setTimeout(() => {
+  
+  if (sessionStorage.getItem('animationPlayed')) {
+    // Hide overlay instantly if it has already played in this session
     overlay.style.display = 'none';
-  }, 4000);
+  } else {
+    // Run the loading animation
+    const logoImgSrc = 'img/1.png'; 
+    const numLogos = 500;
+    const logos = [];
+
+    function createLogo(index) {
+      const logo = document.createElement('div');
+      logo.classList.add('flood-logo');
+      logo.style.left = Math.random() * 100 + 'vw';
+      logo.style.top = Math.random() * 100 + 'vh';
+      const size = 50 + Math.random() * 50;
+      logo.style.width = size + 'px';
+      logo.style.height = size + 'px';
+
+      const img = document.createElement('img');
+      img.src = logoImgSrc;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'contain';
+      img.alt = 'Logo';
+
+      logo.appendChild(img);
+
+      logo.style.animation = `fadeScaleIn 1.5s forwards`;
+      logo.style.animationDelay = (index * 0.02) + 's';
+      overlay.appendChild(logo);
+      return logo;
+    }
+
+    for (let i = 0; i < numLogos; i++) {
+      logos.push(createLogo(i));
+    }
+
+    // After fade-in, start fade-out
+    setTimeout(() => {
+      logos.forEach((logo, i) => {
+        logo.style.animation = `fadeOut 1s forwards`;
+        logo.style.animationDelay = (i * 0.01) + 's';
+      });
+    }, 2500);
+
+    // After fade-out, hide overlay completely and block next runs
+    setTimeout(() => {
+      overlay.style.display = 'none';
+      sessionStorage.setItem('animationPlayed', 'true');
+    }, 4000);
+  }
 </script>
 
 <div id="news-ticker" aria-label="News Ticker">
@@ -539,7 +539,6 @@
   </div>
 </div>
 
-
 <div class="carousel-container">
   <div class="carousel" id="carouselInner" tabindex="0" aria-roledescription="carousel" aria-label="Location cards carousel"></div>
 </div>
@@ -558,6 +557,7 @@
 <a href="products.html" id="shopLink" aria-label="Shop" title="shop" tabindex="0" target="_self" rel="noopener">
 <img src="img\shop.png" alt="Shop" width="60" height="60">
 </a>
+
 <!-- Popup Overlay -->
 <div id="image-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-desc">
   <div id="image-popup-content">
@@ -570,7 +570,6 @@
 <button class="chat-bubble" aria-label="Chat support" onclick="openModal()">
   <i class="fas fa-comment-alt"></i>
 </button>
-
 
 <!-- Modal Background -->
 <div id="modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
@@ -609,7 +608,8 @@
     </div>
   </div>
 </div>
-<!-- Scripts -->
+
+<!-- Modal Handling Script -->
 <script>
   function openModal() {
     document.getElementById("modal").classList.remove("hidden");
@@ -637,7 +637,7 @@
   });
 </script>
 
-
+<!-- Carousel and Popup Script -->
 <script>
   // Popup functions
   function showPopupImage(imageUrl) {
@@ -655,7 +655,6 @@
       e.currentTarget.style.display = 'none';
     }
   });
-
 
   const carouselInner = document.getElementById('carouselInner');
   const starIcon = document.querySelector('.star-bottom-center');
@@ -738,7 +737,6 @@
         </div>
       `;
 
-      // Add popup on front image click
       cardCont.querySelector('.front img').addEventListener('click', e => {
         e.stopPropagation();
         showPopupImage(card.img);
@@ -805,6 +803,7 @@
 
     starIcon.style.transform = `translateX(-50%) rotate(${-rotationAngle}deg)`;
   }
+  
   function animateToIndex(targetIndex) {
     cancelAnimationFrame(animationFrameId);
     const duration = 400;
@@ -928,7 +927,6 @@
     document.body.classList.add('loaded');
   });
   
-
   createCards();
   positionCards();
 </script>
