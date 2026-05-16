@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EC Carbon Nworks - About</title> 
+ <script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="icon" type="image/png" href="img/2.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Roboto+Mono&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    /* Base styles */
+    body {
+      margin: 0;
+      font-family: 'Arial Rounded MT Bold', 'Helvetica Neue', sans-serif;
+      background: linear-gradient(to bottom, #f9f9f9, #fff);
+      color: #222;
+      user-select: none;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
+      height: 100%;
+    }
+
+    a.home-link {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #222;
+      transition: color 0.3s ease;
+      z-index: 1100;
+    }
+    a.home-link:hover {
+      color: #000;
+    }
+    a.home-link svg {
+      width: 40px;
+      height: 40px;
+      fill: currentColor;
+      display: block;
+    }
+
+    /* Header styles */
+    header.ec-header {
+  max-width: 700px;
+  margin: 0 auto 2rem auto;
+  padding-top: 1.5rem; /* <--- Add more padding to move content down */
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;     
+  color: #111;
+    }
+
+    header.ec-header h1 {
+      font-family: 'Fredoka One', cursive;
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      font-size: 50px;
+      color: #000;
+      user-select: none;
+      pointer-events: none;
+      max-width: 1600px;
+    }
+
+    header.ec-header p {
+    max-width: 700px;
+    margin: 3rem auto 4rem auto;
+  padding-top: 1px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;     
+    font-size: 1.5rem;
+    color: #111;
+    }
+
+    @media (max-width: 600px) {
+      header.ec-header h1 {
+        font-size: 2rem;
+      }
+      header.ec-header p {
+        font-size: 1.5rem;
+        max-width: 90vw;
+      }
+    }
+
+    /* Container */
+    #container {
+      max-width: 1000px;
+      margin: 0 auto 2rem auto;
+      padding: 0 1rem;
+      position: relative;
+      height: 600px; 
+    }
+
+    /* Blocks */
+    .block {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      max-width: 320px;
+      cursor: grab;
+      user-select: none;
+      position: fixed;
+      padding: 1rem 1.2rem;
+      background: transparent !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      white-space: pre-wrap;
+      margin: 0;
+      color: #111;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      text-align: left;
+      font-family: 'Roboto', Arial, sans-serif;
+      font-size: 1.2rem;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    .block:hover {
+      color: #000;
+      transform: translateY(-3px);
+      text-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+
+    .block:active {
+      cursor: grabbing;
+      color: #444;
+    }
+
+    @media (max-width: 768px) {
+      #container {
+        height: auto;
+      }
+      .block {
+        max-width: 90vw;
+        font-size: 1.1rem;
+        padding: 1rem;
+      }
+    }
+
+    /* Icons */
+    .icon {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      cursor: grab;
+      user-select: none;
+      display: block;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 0;
+      padding: 0;
+      margin: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .icon:hover {
+      transform: scale(1.1);
+    }
+
+    .icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+    }
+    #homeLink {
+      position: fixed;
+      top: 20px;
+      left: 15px;
+      width: 60px;
+      height: 60px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 10002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    #homeLink svg {
+      fill: currentColor;
+      width: 28px;
+      height: 28px;
+      transition: fill 0.3s ease;
+    }
+    #homeLink:hover svg {
+      fill: #aaa;
+    }
+    #homeLink:focus {
+      outline: 2px solid #aaa;
+      outline-offset: 2px;
+    }
+      #shopLink {
+    position: fixed;
+    top: 20px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  #shopLink svg {
+    fill: currentColor;
+    width: 28px;
+    height: 28px;
+    transition: fill 0.3s ease;
+  }
+  #shopLink:hover svg {
+    fill: #aaa;
+  }
+  #shopLink:focus {
+    outline: 2px solid #aaa;
+    outline-offset: 2px;
+  }
+    /* Chat bubble */
+    .chat-bubble {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 56px;
+      height: 56px;
+      background-color: #000;
+      color: white;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      cursor: pointer;
+    }
+
+    .chat-bubble i {
+      font-size: 1.5rem;
+        z-index: 9999;
+
+    }
+
+    @media (max-width: 640px) {
+      .chat-bubble {
+        width: 48px;
+        height: 48px;
+        bottom: 16px;
+        right: 16px;
+      }
+
+      .chat-bubble i {
+        font-size: 1.25rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Home icon link -->
+<a href="index.html" id="homeLink" aria-label="Home" title="Home" tabindex="0" target="_self" rel="noopener">
+<img src="img\home.png" alt="Home" width="60" height="60">
+</a>
+<a href="products.html" id="shopLink" aria-label="Shop" title="shop" tabindex="0" target="_self" rel="noopener">
+<img src="img\shop.png" alt="Shop" width="60" height="60">
+</a>
+
+  <header class="ec-header">
+    <h1>EC CARBON NWORKS</h1>
+    <p>ABOUT US</p>
+  </header>
+  <div id="container"></div>
+<!-- Chat Bubble -->
+<button class="chat-bubble" aria-label="Chat support" onclick="openModal()">
+  <i class="fas fa-comment-alt"></i>
+</button>
+
+<!-- Chat Modal -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-[99999] hidden">
+  <div class="bg-black border border-gray-600 rounded-lg p-6 max-w-md w-full relative text-white">
+    <button onclick="closeModal()" class="absolute top-2 right-3 text-white text-xs tracking-wide">CLOSE</button>
+    <h1 class="text-center text-2xl font-bold mb-4 tracking-wide">Email Us!</h1>
+    <p class="text-center text-base mb-8 tracking-wide">
+      Let us know how we can assist you today.<br />We’d love to hear from you!
+    </p>
+    <form id="friendForm" class="space-y-6">
+      <div>
+          Name<span class="text-red-600">*</span>
+        </label>
+        <input id="name" name="name" type="text" placeholder="Type your name"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"
+          required />
+      </div>
+      <div>
+          Email<span class="text-red-600">*</span>
+        </label>
+        <input id="email" name="email" type="email" placeholder="Type your email"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"
+          required />
+      </div>
+      <div>
+          Message<span class="text-red-600">*</span>
+        </label>
+        <textarea id="message" name="message" placeholder="Your Message" required
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"></textarea>
+      </div>
+      <button type="submit"
+        class="bg-white text-black text-sm font-normal px-4 py-2 rounded tracking-wide w-full">
+        SUBMIT
+      </button>
+    </form>
+    <div class="mt-8 text-sm text-center space-y-2">
+      <p><i class="fas fa-phone-alt mr-2"></i>+63 908 546 6027</p>
+      <p><i class="fas fa-envelope mr-2"></i><a href="mailto:eccarbon@email.com" class="underline">eccarbon@email.com</a></p>
+      <p><i class="fab fa-facebook-f mr-2"></i>
+        <a href="https://www.facebook.com/EC.CarbonFibersMotorParts" target="_blank" class="underline">
+          facebook.com/EC.CarbonFibersMotorParts
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<script>
+  function openModal() {
+    document.getElementById("modal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal").classList.add("hidden");
+  }
+
+  document.getElementById("friendForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = encodeURIComponent("Mailing List Signup");
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:erik08delacruz13@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+  <script>
+    const { Engine, World, Bodies, Body, Events } = Matter;
+
+    const blocksText = [
+      `EC CARBON is your one-stop shop for all your motorcycle ORIGINAL CARBON FIBER needs.`,
+      `We laminate or skin carbon your original stock parts.`,
+      `We also sell original parts for your motorcycle, including HONDA, YAMAHA, KAWASAKI, and SUZUKI brands by order.`,
+      `Locally trusted and rider-approved by motorcycle communities and enthusiasts`,
+      `UV-resistant clear coating to prevent fading and yellowing`
+    ];
+
+    const container = document.getElementById('container');
+    const engine = Engine.create();
+    const world = engine.world;
+    world.gravity.y = 1;
+
+    const ground = Bodies.rectangle(window.innerWidth/2, window.innerHeight + 50, window.innerWidth * 2, 100, { isStatic: true });
+    const leftWall = Bodies.rectangle(-50, window.innerHeight/2, 100, window.innerHeight * 2, { isStatic: true });
+    const rightWall = Bodies.rectangle(window.innerWidth + 50, window.innerHeight/2, 100, window.innerHeight * 2, { isStatic: true });
+    World.add(world, [ground, leftWall, rightWall]);
+
+    const blockBodies = [];
+    const blockElements = [];
+
+    function createBlocks() {
+      blocksText.forEach(text => {
+        const div = document.createElement('div');
+        div.className = 'block';
+        div.textContent = text;
+        container.appendChild(div);
+        blockElements.push(div);
+      });
+    }
+
+    function positionBlocksInGrid() {
+      const cols = 3;
+      const gap = 48; // px gap between blocks
+      const blockWidth = 320; // max width of blocks
+      const rowHeight = 140; // approx height + gap
+
+      const containerRect = container.getBoundingClientRect();
+
+      blockElements.forEach((div, i) => {
+        const col = i % cols;
+        const row = Math.floor(i / cols);
+
+        const left = containerRect.left + col * (blockWidth + gap);
+        const top = containerRect.top + row * rowHeight;
+
+        div.style.left = left + 'px';
+        div.style.top = top + 'px';
+        div.style.width = blockWidth + 'px';
+      });
+    }
+
+    createBlocks();
+    positionBlocksInGrid();
+
+    let physicsStarted = false;
+    let justDragged = false;
+
+    function setupManualDrag(el, body) {
+      let offsetX, offsetY;
+      let dragging = false;
+
+      el.addEventListener('mousedown', e => {
+        dragging = true;
+        const rect = el.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+        el.style.cursor = 'grabbing';
+      });
+
+      window.addEventListener('mousemove', e => {
+        if (!dragging) return;
+        let x = e.clientX - offsetX + el.offsetWidth / 2;
+        let y = e.clientY - offsetY + el.offsetHeight / 2;
+
+        x = Math.max(30, Math.min(window.innerWidth - 30, x));
+        y = Math.max(30, Math.min(window.innerHeight - 30, y));
+
+        Body.setPosition(body, { x, y });
+        Body.setVelocity(body, { x: 0, y: 0 });
+        Body.setAngularVelocity(body, 0);
+        Body.setAngle(body, 0);
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (dragging) {
+          dragging = false;
+          el.style.cursor = 'grab';
+          justDragged = true;
+          setTimeout(() => { justDragged = false; }, 200);
+        }
+      });
+    }
+
+    function startPhysics() {
+      blockElements.forEach(div => {
+        div.style.margin = '0';
+        const rect = div.getBoundingClientRect();
+        const body = Bodies.rectangle(rect.left + rect.width/2, rect.top + rect.height/2, rect.width, rect.height, {
+          restitution: 0.5,
+          friction: 0.8,
+          frictionAir: 0.02
+        });
+        World.add(world, body);
+        blockBodies.push({ body, div });
+
+        setupManualDrag(div, body);
+      });
+
+      Events.on(engine, 'afterUpdate', () => {
+        blockBodies.forEach(({ body, div }) => {
+          div.style.left = (body.position.x - div.offsetWidth/2) + 'px';
+          div.style.top = (body.position.y - div.offsetHeight/2) + 'px';
+          div.style.transform = `rotate(${body.angle}rad)`;
+        });
+      });
+
+      (function run() {
+        Engine.update(engine, 1000 / 60);
+        requestAnimationFrame(run);
+      })();
+
+      physicsStarted = true;
+    }
+
+    const iconImages = [
+      'img/about.png',
+      'img/2.png',
+      'img/services.png',
+      'img/products.png'
+    ];
+
+    let nextIconIndex = 0;
+
+    function dropIcon(x, y) {
+      const iconDiv = document.createElement('div');
+      iconDiv.className = 'icon';
+
+      const img = document.createElement('img');
+      img.src = iconImages[nextIconIndex];
+      iconDiv.appendChild(img);
+
+      iconDiv.style.left = x + 'px';
+      iconDiv.style.top = y + 'px';
+      document.body.appendChild(iconDiv);
+
+      const body = Bodies.rectangle(x, y, 60, 60, {
+        restitution: 0.6,
+        friction: 0.8,
+        frictionAir: 0.02
+      });
+      World.add(world, body);
+
+      (function sync() {
+        iconDiv.style.left = (body.position.x - 30) + 'px';
+        iconDiv.style.top = (body.position.y - 30) + 'px';
+        iconDiv.style.transform = `rotate(${body.angle}rad)`;
+        requestAnimationFrame(sync);
+      })();
+
+      setupManualDrag(iconDiv, body);
+
+      nextIconIndex = (nextIconIndex + 1) % iconImages.length;
+    }
+
+    document.body.addEventListener('click', e => {
+      if (e.target.closest('.block') || e.target.closest('.icon')) return;
+      if (justDragged) return;
+
+      if (!physicsStarted) {
+        startPhysics();
+      } else {
+        let x = e.clientX;
+        let y = e.clientY;
+
+        x = Math.max(40, Math.min(window.innerWidth - 40, x));
+        y = Math.max(40, Math.min(window.innerHeight - 40, y));
+
+        dropIcon(x, y);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      Body.setPosition(ground, { x: window.innerWidth/2, y: window.innerHeight + 50 });
+      Body.setPosition(leftWall, { x: -50, y: window.innerHeight/2 });
+      Body.setPosition(rightWall, { x: window.innerWidth + 50, y: window.innerHeight/2 });
+      positionBlocksInGrid();
+    });
+  </script>
+
+</body>
+</html>

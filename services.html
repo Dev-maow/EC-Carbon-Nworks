@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EC Carbon Nworks - Services</title>
+  <link rel="icon" type="image/png" href="img/2.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Roboto+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Roboto Mono', monospace;
+    }
+    .header {
+      font-family: 'Fredoka One', cursive;
+      font-size: 50px;
+      font-weight: bold;
+      text-align: center;
+      color: #000;
+      padding-top: 1rem;
+      user-select: none;
+    }
+    .modal-font {
+      font-family: 'Montserrat', sans-serif;
+    }
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+    .flip-card:hover .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-front {
+      background-color: #f3f3f3;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background-color: #000;
+      color: white;
+    }
+  </style>
+</head>
+<body class="bg-white text-black relative min-h-screen flex flex-col modal-font">
+
+  <!-- Header -->
+  <header class="flex justify-between items-center px-4 py-2">
+    <a href="index.html"><img src="img/home.png" alt="Home" width="60" height="60" /></a>
+    <div class="header">EC CARBON NWORKS</div>
+    <a href="products.html"><img src="img/shop.png" alt="Shop" width="60" height="60" /></a>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow px-6 pt-10 pb-20 max-w-[1600px] mx-auto text-center">
+    <h2 class="text-3xl font-bold mb-10">OUR SERVICES</h2>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 justify-items-center">
+
+      <div class="flip-card w-[180px] h-[300px]">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full flex flex-col items-center justify-center p-4 shadow-lg">
+            <i class="fas fa-sync-alt text-3xl mb-3"></i>
+            <h3 class="text-lg font-bold text-center">Engine Refresh</h3>
+          </div>
+          <div class="flip-back absolute w-full h-full flex items-center justify-center p-4 shadow-lg text-sm text-center">
+            Bring your engine back to life with a deep clean and tune-up for better performance.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card w-[180px] h-[300px]">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full flex flex-col items-center justify-center p-4 shadow-lg">
+            <i class="fas fa-tachometer-alt text-3xl mb-3"></i>
+            <h3 class="text-lg font-bold text-center">Engine Upgrade</h3>
+          </div>
+          <div class="flip-back absolute w-full h-full flex items-center justify-center p-4 shadow-lg text-sm text-center">
+            Boost horsepower and efficiency with our modern engine upgrade service.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card w-[180px] h-[300px]">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full flex flex-col items-center justify-center p-4 shadow-lg">
+            <i class="fas fa-oil-can text-3xl mb-3"></i>
+            <h3 class="text-lg font-bold text-center">Change Oil</h3>
+          </div>
+          <div class="flip-back absolute w-full h-full flex items-center justify-center p-4 shadow-lg text-sm text-center">
+            Keep your engine smooth with high-quality oil changes tailored to your bike.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card w-[180px] h-[300px]">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full flex flex-col items-center justify-center p-4 shadow-lg">
+            <i class="fas fa-sliders-h text-3xl mb-3"></i>
+            <h3 class="text-lg font-bold text-center">CVT Cleaning</h3>
+          </div>
+          <div class="flip-back absolute w-full h-full flex items-center justify-center p-4 shadow-lg text-sm text-center">
+            Optimize CVT performance with deep cleaning and expert tuning.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card w-[180px] h-[300px]">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full flex flex-col items-center justify-center p-4 shadow-lg">
+            <i class="fas fa-cog text-3xl mb-3"></i>
+            <h3 class="text-lg font-bold text-center">Ball Race Bearing</h3>
+          </div>
+          <div class="flip-back absolute w-full h-full flex items-center justify-center p-4 shadow-lg text-sm text-center">
+            Replace old bearings for improved balance, smoothness, and durability.
+          </div>
+        </div>
+      </div>
+
+      <div class="flip-card w-[180px] h-[300px]">
+        <div class="flip-inner relative w-full h-full">
+          <div class="flip-front absolute w-full h-full flex flex-col items-center justify-center p-4 shadow-lg">
+            <i class="fas fa-brake-warning text-3xl mb-3"></i>
+            <h3 class="text-lg font-bold text-center">Front Brake Repair</h3>
+          </div>
+          <div class="flip-back absolute w-full h-full flex items-center justify-center p-4 shadow-lg text-sm text-center">
+            Ensure safety with our brake check, tune, and pad replacement services.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Chat Support Bubble -->
+  <button aria-label="Chat support" onclick="document.getElementById('modal').classList.remove('hidden')" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-black text-white flex items-center justify-center shadow-lg">
+    <i class="fas fa-comment-alt text-xl"></i>
+  </button>
+
+  <!-- Chat Modal -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+  <div class="bg-black border border-gray-600 rounded-lg p-6 max-w-md w-full relative text-white">
+    <button onclick="closeModal()" class="absolute top-2 right-3 text-white text-xs tracking-wide">CLOSE</button>
+    <h1 class="text-center text-2xl font-bold mb-4 tracking-wide">Email Us!</h1>
+    <p class="text-center text-base mb-8 tracking-wide">Let us know how we can assist you today.<br />We’d love to hear from you!</p>
+    
+    <form id="friendForm" class="space-y-6">
+      <div>
+        <label for="name" class="block text-sm font-semibold mb-1 tracking-wide">Name<span class="text-red-600">*</span></label>
+        <input id="name" name="name" type="text" placeholder="Type your name"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1 tracking-wide">Email<span class="text-red-600">*</span></label>
+        <input id="email" name="email" type="email" placeholder="Type your email"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-semibold mb-1 tracking-wide">Message<span class="text-red-600">*</span></label>
+        <textarea id="message" name="message" placeholder="Your Message" required
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"></textarea>
+      </div>
+      <button type="submit" class="bg-white text-black text-sm font-normal px-4 py-2 rounded tracking-wide w-full">SUBMIT</button>
+    </form>
+
+    <div class="mt-8 text-sm text-center space-y-2">
+      <p><i class="fas fa-phone-alt mr-2"></i>+63 908 546 6027</p>
+      <p><i class="fas fa-envelope mr-2"></i><a href="mailto:eccarbon@email.com" class="underline">eccarbon@email.com</a></p>
+      <p><i class="fab fa-facebook-f mr-2"></i>
+        <a href="https://www.facebook.com/EC.CarbonFibersMotorParts" target="_blank" class="underline">
+          facebook.com/EC.CarbonFibersMotorParts
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+  <!-- Modal Script -->
+<script>
+  function openModal() {
+    document.getElementById("modal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal").classList.add("hidden");
+  }
+
+  function toggleAnswer(button) {
+    const answer = button.nextElementSibling;
+    answer.classList.toggle("hidden");
+    const icon = button.querySelector("i");
+    icon.classList.toggle("fa-chevron-down");
+    icon.classList.toggle("fa-chevron-up");
+  }
+
+  document.getElementById("friendForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = encodeURIComponent("Mailing List Signup");
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:erik08delacruz13@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>

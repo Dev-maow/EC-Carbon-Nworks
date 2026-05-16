@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EC Carbon Nworks - Home</title>
+<link rel="icon" type="image/png" href="img/2.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Roboto+Mono&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+
+<style>
+    .header {
+    font-family: 'Fredoka One', cursive;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 50px;
+    color: #000;
+    user-select: none;
+    pointer-events: none;
+    max-width: 1600px;
+  }
+    
+  body {
+    margin: 0;
+    background: #fff;
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 60px;
+    overflow-x: hidden;
+    position: relative;
+    color: #000;
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+      .modal-font {
+      font-family: 'Montserrat', sans-serif;
+    }
+  body.loaded {
+    opacity: 1;
+  }
+  #news-ticker {
+    width: 100vw;
+    max-width: 1600px;
+    height: 40px;
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 1.2px;
+    display: flex;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    user-select: none;
+    z-index: 10000;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .ticker-content {
+    white-space: nowrap;
+    display: inline-block;
+    padding-left: 100%;
+    animation: ticker-scroll 50s linear infinite;
+  }
+  .ticker-content span {
+    margin-right: 3em;
+    display: inline-block;
+  }
+  @keyframes ticker-scroll {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+  }
+  .carousel-container {
+    width: 100vw;
+    max-width: 1600px;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+  }
+  .carousel {
+    position: relative;
+    height: 380px;
+    perspective: 2000px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    cursor: grab;
+    width: 100%;
+    max-width: 900px;
+  }
+  .carousel:active {
+    cursor: grabbing;
+  }
+  .card-cont {
+    width: 280px;
+    height: 380px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform-origin: bottom center;
+    transform-style: preserve-3d;
+    transition: opacity 0.5s ease;
+    opacity: 1;
+    pointer-events: auto;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    border-radius: 24px;
+  }
+  .flip-container {
+    width: 280px;
+    height: 350px;
+    border: 4px solid #000;
+    border-radius: 24px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+    background: #fff;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1.0s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card-cont:hover .flip-container {
+    transform: rotateY(180deg);
+    z-index: 1000 !important;
+  }
+  .front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    backface-visibility: hidden;
+    overflow: hidden;
+    top: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1.5rem 1rem 1rem 1rem;
+    box-sizing: border-box;
+    background: #fff;
+    color: #000;
+  }
+.back {
+  background: #fff;
+  color: #000;
+  transform: rotateY(180deg);
+  text-align: center;
+  justify-content: center;
+}
+
+
+  .front img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    margin-bottom: 1.2rem;
+    display: block;
+    pointer-events: none;
+  }
+  .front h3 {
+    font-weight: 500;
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+    margin: 0;
+    text-align: center;
+    margin-bottom: 0.7rem;
+  }
+  .back h3 {
+    margin: 0 0 0.5rem 0;
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: 1.5px;
+  }
+  .back p {
+    font-size: 0.9rem;
+    margin: 0 0 1.5rem 0;
+    line-height: 1.3;
+  }
+.back button {
+  background: #000;       /* Black background */
+  color: #fff;            /* White text */
+  border: none;
+  padding: 0.7rem 2.5rem;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.back button:hover {
+  background: #555;       /* Slightly lighter black on hover */
+  color: #fff;
+}
+  .star-bottom-center {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    fill: #000;
+    pointer-events: none;
+    user-select: none;
+    transition: transform 0.1s ease-out;
+    will-change: transform;
+    z-index: 100;
+  }
+  .nav-button {
+    position: fixed;
+    bottom: 24px;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 101;
+    padding: 0;
+  }
+  #nav-left {
+    left: calc(50% - 90px);
+  }
+  #nav-right {
+    left: calc(50% + 50px);
+  }
+  #nav-left::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 14px solid black;
+  }
+  #nav-right::before {
+    content: "";
+    display: inline-block;
+    width: 0;
+    height: 0;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-left: 14px solid black;
+  }
+  #nav-left:hover::before,
+  #nav-right:hover::before {
+    border-color: transparent transparent transparent #555;
+  }
+  @media (max-width: 800px) {
+    .card-cont { width: 200px; height: 270px; }
+    .flip-container { width: 200px; height: 240px; }
+    .front img { height: 150px; }
+    .star-bottom-center {
+      width: 36px;
+      height: 36px;
+      bottom: 16px;
+    }
+    .nav-button {
+      width: 36px;
+      height: 36px;
+      bottom: 20px;
+    }
+    #nav-left {
+      left: calc(50% - 70px);
+    }
+    #nav-right {
+      left: calc(50% + 40px);
+    }
+  }
+
+  /* Popup overlay styles */
+  #image-popup-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100000;
+    user-select: none;
+  }
+  #image-popup-content {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 90vw;
+    max-height: 90vh;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+  }
+  #image-popup-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 8px;
+    pointer-events: none;
+    user-select: none;
+  }
+  #popup-close-btn {
+    margin-top: 15px;
+    padding: 8px 24px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    background: #222;
+    color: white;
+    transition: background 0.3s ease;
+  }
+  #popup-close-btn:hover,
+  #popup-close-btn:focus {
+    background: #555;
+    outline: none;
+  }
+</style>
+</head>
+<body class="bg-white text-black relative min-h-screen flex flex-col modal-font">
+<div class="header">EC CARBON NWORKS</div>
+
+<div id="flood-overlay"></div>
+
+<style>
+  /* Overlay covering entire viewport */
+  #flood-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: white;
+    z-index: 99999;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  /* Each flood image style */
+  .flood-logo {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    opacity: 0;
+    transform: scale(0.5);
+    animation-fill-mode: forwards;
+    animation-timing-function: ease-out;
+  }
+  @keyframes fadeScaleIn {
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes fadeOut {
+    to {
+      opacity: 0;
+      transform: scale(1.2);
+    }
+  }
+  #homeLink {
+    position: fixed;
+    top: 55px;
+    left: 15px;
+    width: 60px;
+    height: 60px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  #homeLink svg {
+    fill: currentColor;
+    width: 28px;
+    height: 28px;
+    transition: fill 0.3s ease;
+  }
+  #homeLink:hover svg {
+    fill: #aaa;
+  }
+  #homeLink:focus {
+    outline: 2px solid #aaa;
+    outline-offset: 2px;
+  }
+  #shopLink {
+    position: fixed;
+    top: 55px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  #shopLink svg {
+    fill: currentColor;
+    width: 28px;
+    height: 28px;
+    transition: fill 0.3s ease;
+  }
+  #shopLink:hover svg {
+    fill: #aaa;
+  }
+  #shopLink:focus {
+    outline: 2px solid #aaa;
+    outline-offset: 2px;
+  }
+  .chat-bubble {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    background-color: #000;
+    color: white;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999; /* just below modal (z-50) */
+    cursor: pointer;
+  }
+
+  .chat-bubble i {
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 640px) {
+    .chat-bubble {
+      width: 48px;
+      height: 48px;
+      bottom: 16px;
+      right: 16px;
+    }
+
+    .chat-bubble i {
+      font-size: 1.25rem;
+    }
+  }
+
+
+</style>
+
+<script>
+  // Flood overlay animation logic
+  const overlay = document.getElementById('flood-overlay');
+  const logoImgSrc = 'img/1.png'; 
+  const numLogos = 500;
+  const logos = [];
+
+  function createLogo(index) {
+    const logo = document.createElement('div');
+    logo.classList.add('flood-logo');
+    logo.style.left = Math.random() * 100 + 'vw';
+    logo.style.top = Math.random() * 100 + 'vh';
+    const size = 50 + Math.random() * 50;
+    logo.style.width = size + 'px';
+    logo.style.height = size + 'px';
+
+    const img = document.createElement('img');
+    img.src = logoImgSrc;
+    img.style.width = '100%';
+    img.style.height = '100%';
+    img.style.objectFit = 'contain';
+    img.alt = 'Logo';
+
+    logo.appendChild(img);
+
+    logo.style.animation = `fadeScaleIn 1.5s forwards`;
+    logo.style.animationDelay = (index * 0.02) + 's';
+    overlay.appendChild(logo);
+    return logo;
+  }
+
+  for (let i = 0; i < numLogos; i++) {
+    logos.push(createLogo(i));
+  }
+
+  // After fade-in, start fade-out
+  setTimeout(() => {
+    logos.forEach((logo, i) => {
+      logo.style.animation = `fadeOut 1s forwards`;
+      logo.style.animationDelay = (i * 0.01) + 's';
+    });
+  }, 2500);
+
+  // After fade-out, hide overlay to reveal page content
+  setTimeout(() => {
+    overlay.style.display = 'none';
+  }, 4000);
+</script>
+
+<div id="news-ticker" aria-label="News Ticker">
+  <div class="ticker-content" aria-live="polite" aria-atomic="true">
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+    <span>★    Welcome to our Website!    ★</span>
+    <span>★    EC Carbon NWorks Motorcycle Parts and Accessories    ★</span>
+  </div>
+</div>
+
+
+<div class="carousel-container">
+  <div class="carousel" id="carouselInner" tabindex="0" aria-roledescription="carousel" aria-label="Location cards carousel"></div>
+</div>
+
+<button id="nav-left" class="nav-button" aria-label="Previous card"></button>
+<button id="nav-right" class="nav-button" aria-label="Next card"></button>
+
+<svg class="star-bottom-center" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63
+           2 9.24l5.46 4.73L5.82 21z"/>
+</svg>
+
+<a href="index.html" id="homeLink" aria-label="Home" title="Home" tabindex="0" target="_self" rel="noopener">
+<img src="img\home.png" alt="Home" width="60" height="60">
+</a>
+<a href="products.html" id="shopLink" aria-label="Shop" title="shop" tabindex="0" target="_self" rel="noopener">
+<img src="img\shop.png" alt="Shop" width="60" height="60">
+</a>
+<!-- Popup Overlay -->
+<div id="image-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="popup-title" aria-describedby="popup-desc">
+  <div id="image-popup-content">
+    <img id="popup-image" src="" alt="Popup Image" />
+    <button id="popup-close-btn" type="button" aria-label="Close popup">Okay</button>
+  </div>
+</div>
+
+<!-- Chat bubble -->
+<button class="chat-bubble" aria-label="Chat support" onclick="openModal()">
+  <i class="fas fa-comment-alt"></i>
+</button>
+
+
+<!-- Modal Background -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+  <div class="bg-black border border-gray-600 rounded-lg p-6 max-w-md w-full relative text-white">
+    <button onclick="closeModal()" class="absolute top-2 right-3 text-white text-xs tracking-wide">CLOSE</button>
+    <h1 class="text-center text-2xl font-bold mb-4 tracking-wide">Email Us!</h1>
+    <p class="text-center text-base mb-8 tracking-wide">Let us know how we can assist you today.<br />We’d love to hear from you!</p>
+    
+    <form id="friendForm" class="space-y-6">
+      <div>
+        <label for="name" class="block text-sm font-semibold mb-1 tracking-wide">Name<span class="text-red-600">*</span></label>
+        <input id="name" name="name" type="text" placeholder="Type your name"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1 tracking-wide">Email<span class="text-red-600">*</span></label>
+        <input id="email" name="email" type="email" placeholder="Type your email"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-semibold mb-1 tracking-wide">Message<span class="text-red-600">*</span></label>
+        <textarea id="message" name="message" placeholder="Your Message" required
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"></textarea>
+      </div>
+      <button type="submit" class="bg-white text-black text-sm font-normal px-4 py-2 rounded tracking-wide w-full">SUBMIT</button>
+    </form>
+
+    <div class="mt-8 text-sm text-center space-y-2">
+      <p><i class="fas fa-phone-alt mr-2"></i>+63 908 546 6027</p>
+      <p><i class="fas fa-envelope mr-2"></i><a href="mailto:eccarbon@email.com" class="underline">eccarbon@email.com</a></p>
+      <p><i class="fab fa-facebook-f mr-2"></i>
+        <a href="https://www.facebook.com/EC.CarbonFibersMotorParts" target="_blank" class="underline">
+          facebook.com/EC.CarbonFibersMotorParts
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+<!-- Scripts -->
+<script>
+  function openModal() {
+    document.getElementById("modal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal").classList.add("hidden");
+  }
+
+  function toggleAnswer(button) {
+    const answer = button.nextElementSibling;
+    answer.classList.toggle("hidden");
+    const icon = button.querySelector("i");
+    icon.classList.toggle("fa-chevron-down");
+    icon.classList.toggle("fa-chevron-up");
+  }
+
+  document.getElementById("friendForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = encodeURIComponent("Mailing List Signup");
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:erik08delacruz13@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+
+<script>
+  // Popup functions
+  function showPopupImage(imageUrl) {
+    const overlay = document.getElementById('image-popup-overlay');
+    const img = document.getElementById('popup-image');
+    img.src = imageUrl;
+    overlay.style.display = 'flex';
+    document.getElementById('popup-close-btn').focus();
+  }
+  document.getElementById('popup-close-btn').addEventListener('click', () => {
+    document.getElementById('image-popup-overlay').style.display = 'none';
+  });
+  document.getElementById('image-popup-overlay').addEventListener('click', (e) => {
+    if (e.target.id === 'image-popup-overlay') {
+      e.currentTarget.style.display = 'none';
+    }
+  });
+
+
+  const carouselInner = document.getElementById('carouselInner');
+  const starIcon = document.querySelector('.star-bottom-center');
+  const navLeft = document.getElementById('nav-left');
+  const navRight = document.getElementById('nav-right');
+
+  const cardsData = [
+    {
+      title: "ABOUT",
+      img: "img/about.png",
+      desc: "Learn about our mission, vision, and the team dedicated to delivering excellence.",
+      url: "about.html"
+    },
+    {
+      title: "LOCATION",
+      img: "img/location.png",
+      desc: "Find us at our main store located in the heart of the city, easily accessible by public transport.",
+      url: "location.html"
+    },
+    {
+      title: "PRODUCTS",
+      img: "img/products.png",
+      desc: "Discover our range of quality products, crafted with care and precision.",
+      url: "products.html"
+    },
+    {
+      title: "SERVICES",
+      img: "img/services.png",
+      desc: "Explore the variety of services we offer to help your business grow and succeed.",
+      url: "services.html"
+    },
+    {
+      title: "FAQ",
+      img: "img/FAQ.png",
+      desc: "Got questions? Check out our Frequently Asked Questions to find quick answers.",
+      url: "faq.html"
+    },
+    {
+      title: "CONTACT",
+      img: "img/contact.png",
+      desc: "Have questions? Reach out via phone, email, or visit our contact page for more details.",
+      url: "contact.html"
+    },
+    {
+      title: "DELIVERY",
+      img: "img/Delivery.png",
+      desc: "Fast and reliable delivery services right to your doorstep.",
+      url: "delivery.html"
+    }
+  ];
+
+  const maxOffset = 2;
+  let currentIndex = 0;
+  let velocity = 0;
+  let isDragging = false;
+  let lastX = 0;
+  let animationFrameId;
+
+  function createCards() {
+    carouselInner.innerHTML = '';
+    cardsData.forEach((card, i) => {
+      const cardCont = document.createElement('div');
+      cardCont.className = 'card-cont';
+      cardCont.setAttribute('tabindex', '0');
+      cardCont.setAttribute('role', 'group');
+      cardCont.setAttribute('aria-roledescription', 'slide');
+      cardCont.setAttribute('aria-label', `${card.title} slide ${i + 1} of ${cardsData.length}`);
+
+      cardCont.innerHTML = `
+        <div class="flip-container">
+          <div class="front">
+            <img src="${card.img}" alt="${card.title}" />
+            <h3>${card.title}</h3>
+          </div>
+          <div class="back">
+            <h3>${card.title}</h3>
+            <p>${card.desc}</p>
+            <button type="button" class="learn-more-btn">Learn More</button>
+          </div>
+        </div>
+      `;
+
+      // Add popup on front image click
+      cardCont.querySelector('.front img').addEventListener('click', e => {
+        e.stopPropagation();
+        showPopupImage(card.img);
+      });
+
+      const btn = cardCont.querySelector('.learn-more-btn');
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        window.location.href = card.url;
+      });
+
+      carouselInner.appendChild(cardCont);
+    });
+  }
+
+  function positionCards() {
+    const cards = carouselInner.children;
+    const len = cardsData.length;
+    const arcRadius = 900;
+    const arcAngle = Math.PI / 2;
+
+    for (let i = 0; i < len; i++) {
+      let offset = i - currentIndex;
+      if (offset > len / 2) offset -= len;
+      if (offset < -len / 2) offset += len;
+      const absOffset = Math.abs(offset);
+
+      if (absOffset > maxOffset) {
+        cards[i].style.opacity = '0';
+        cards[i].style.pointerEvents = 'none';
+        cards[i].style.zIndex = '0';
+        continue;
+      } else {
+        cards[i].style.opacity = '1';
+        cards[i].style.pointerEvents = 'auto';
+      }
+
+      const step = arcAngle / (maxOffset * 2);
+      const theta = offset * step;
+
+      const x = Math.sin(theta) * arcRadius;
+      const y = -Math.cos(theta) * arcRadius + arcRadius;
+
+      cards[i].style.zIndex = 100 - absOffset;
+      cards[i].style.transform = `
+        translate(-50%, -50%)
+        translateX(${x}px)
+        translateY(${y}px)
+      `;
+    }
+    if (typeof window.lastIndex === 'undefined') window.lastIndex = currentIndex;
+    if (typeof window.cumulativeRotation === 'undefined') window.cumulativeRotation = 0;
+
+    let diff = currentIndex - window.lastIndex;
+
+    if (diff > cardsData.length / 2) diff -= cardsData.length;
+    if (diff < -cardsData.length / 2) diff += cardsData.length;
+
+    window.cumulativeRotation += diff;
+    window.lastIndex = currentIndex;
+
+    const step = arcAngle / (maxOffset * 2);
+    const rotationAngle = window.cumulativeRotation * step * (180 / Math.PI);
+
+    starIcon.style.transform = `translateX(-50%) rotate(${-rotationAngle}deg)`;
+  }
+  function animateToIndex(targetIndex) {
+    cancelAnimationFrame(animationFrameId);
+    const duration = 400;
+    const startTime = performance.now();
+    const startIndex = currentIndex;
+    let delta = targetIndex - startIndex;
+
+    if (delta > cardsData.length / 2) delta -= cardsData.length;
+    if (delta < -cardsData.length / 2) delta += cardsData.length;
+
+    function easeInOut(t) {
+      return t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+    }
+
+    function step(time) {
+      let elapsed = time - startTime;
+      let progress = Math.min(elapsed / duration, 1);
+      let easedProgress = easeInOut(progress);
+
+      currentIndex = startIndex + delta * easedProgress;
+
+      if (currentIndex < 0) currentIndex += cardsData.length;
+      if (currentIndex >= cardsData.length) currentIndex -= cardsData.length;
+
+      positionCards();
+
+      if (progress < 1) {
+        animationFrameId = requestAnimationFrame(step);
+      } else {
+        currentIndex = (targetIndex + cardsData.length) % cardsData.length;
+        positionCards();
+      }
+    }
+    animationFrameId = requestAnimationFrame(step);
+  }
+
+  navLeft.addEventListener('click', () => {
+    let target = (Math.round(currentIndex) - 1 + cardsData.length) % cardsData.length;
+    animateToIndex(target);
+  });
+
+  navRight.addEventListener('click', () => {
+    let target = (Math.round(currentIndex) + 1) % cardsData.length;
+    animateToIndex(target);
+  });
+
+  function animate() {
+    if (!isDragging) {
+      velocity *= 0.9;
+      if (Math.abs(velocity) < 0.001) {
+        velocity = 0;
+        cancelAnimationFrame(animationFrameId);
+        return;
+      }
+      currentIndex -= velocity * 0.05;
+      if (currentIndex < 0) currentIndex += cardsData.length;
+      if (currentIndex >= cardsData.length) currentIndex -= cardsData.length;
+      positionCards();
+      animationFrameId = requestAnimationFrame(animate);
+    }
+  }
+
+  carouselInner.addEventListener('mousedown', e => {
+    isDragging = true;
+    lastX = e.clientX;
+    velocity = 0;
+    cancelAnimationFrame(animationFrameId);
+  });
+
+  carouselInner.addEventListener('touchstart', e => {
+    isDragging = true;
+    lastX = e.touches[0].clientX;
+    velocity = 0;
+    cancelAnimationFrame(animationFrameId);
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    snapToNearest();
+  });
+
+  window.addEventListener('touchend', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    snapToNearest();
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    const deltaX = e.clientX - lastX;
+    lastX = e.clientX;
+
+    currentIndex -= deltaX * 0.01;
+    if (currentIndex < 0) currentIndex += cardsData.length;
+    if (currentIndex >= cardsData.length) currentIndex -= cardsData.length;
+
+    velocity = deltaX * 0.1;
+    positionCards();
+  });
+
+  window.addEventListener('touchmove', e => {
+    if (!isDragging) return;
+    const deltaX = e.touches[0].clientX - lastX;
+    lastX = e.touches[0].clientX;
+
+    currentIndex -= deltaX * 0.01;
+    if (currentIndex < 0) currentIndex += cardsData.length;
+    if (currentIndex >= cardsData.length) currentIndex -= cardsData.length;
+
+    velocity = deltaX * 0.1;
+    positionCards();
+  });
+
+  function snapToNearest() {
+    const nearestIndex = Math.round(currentIndex) % cardsData.length;
+    animateToIndex(nearestIndex);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    document.body.classList.add('loaded');
+  });
+  
+
+  createCards();
+  positionCards();
+</script>
+</body>
+</html>

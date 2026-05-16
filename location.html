@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EC Carbon Nworks - Location</title>
+<link rel="icon" type="image/png" href="img/2.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Roboto+Mono&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  body *:not(img) {
+    filter: grayscale(100%);
+  }
+  iframe[src*="google.com/maps"] {
+  filter: none !important;
+}
+    .modal-font {
+      font-family: 'Montserrat', sans-serif;
+    }
+
+  body {
+    font-family: 'Quicksand', sans-serif;
+    background: #fff;
+    margin: 0;
+    padding-top: 30px; /* space for fixed header */
+    height: 2000px;
+    user-select: none;
+    overflow-y: scroll;
+    position: relative;
+
+    /* Start hidden for fade-in */
+    opacity: 0;
+    transition: opacity 1s ease;
+  }
+  body.loaded {
+    opacity: 1;
+  }
+    .header {
+    font-family: 'Fredoka One', cursive;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 50px;
+    color: #000;
+    user-select: none;
+    pointer-events: none;
+    max-width: 1600px;
+  }
+
+
+    #homeLink {
+    position: fixed;
+    top: 20px;
+    left: 15px;
+    width: 60px;
+    height: 60px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }  
+    #homeLink svg {
+      fill: currentColor;
+      width: 28px;
+      height: 28px;
+      transition: fill 0.3s ease;
+    }
+    #homeLink:hover svg {
+      fill: #aaa;
+    }
+    #homeLink:focus {
+      outline: 2px solid #aaa;
+      outline-offset: 2px;
+    }
+      #shopLink {
+    position: fixed;
+    top: 20px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  #shopLink svg {
+    fill: currentColor;
+    width: 28px;
+    height: 28px;
+    transition: fill 0.3s ease;
+  }
+  #shopLink:hover svg {
+    fill: #aaa;
+  }
+  #shopLink:focus {
+    outline: 2px solid #aaa;
+    outline-offset: 2px;
+  }
+  #resetBtn {
+    position: fixed;
+    top: 100px;
+    right: 28px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    color: #000000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10002;
+  }
+  #resetBtn svg {
+    fill: currentColor;
+    width: 50px;
+    height: 50px;
+    transition: fill 0.3s ease;
+  }
+  #resetBtn:hover svg {
+    fill: #aaa;
+  }
+  #resetBtn:focus {
+    outline: 2px solid #aaa;
+    outline-offset: 2px;
+  }
+
+  /* Plain location text, centered near top */
+  #locationText {
+    width: 100%;
+    text-align: center;
+    font-weight: 500;
+    font-size: 24px;
+    color: #000000;
+      margin-top: 15px;
+      margin-bottom: 30px;
+    user-select: none;
+  }
+
+  .paper {
+    width: 290px;
+    height: 250px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #222;
+    border-radius: 20px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    padding: 20px;
+    position: absolute;
+    cursor: grab;
+    z-index: 20;
+    overflow: auto;
+  }
+  .paper:active {
+    cursor: grabbing;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.3);
+  }
+  .paper h2 {
+    margin-top: 0;
+    font-weight: 700;
+  }
+  .paper p {
+    margin: 4px 0;
+    font-size: 19px;
+  }
+  .popupImage {
+    position: fixed;
+    width: 750px;
+    height: 500px;
+    border: 3px solid #222;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    display: none;
+    object-fit: cover;
+    pointer-events: none;
+    z-index: 9998;
+    user-select: none;
+  }
+  .resetting {
+    transition: left 0.5s ease, top 0.5s ease;
+  }
+</style>
+</head>
+<body class="bg-white text-black relative min-h-screen flex flex-col modal-font">
+
+
+
+<a href="index.html" id="homeLink" aria-label="Home" title="Home" tabindex="0" target="_self" rel="noopener">
+<img src="img\home.png" alt="Home" width="60" height="60">
+</a>
+<div class="header">EC CARBON NWORKS</div>
+
+<a href="products.html" id="shopLink" aria-label="Shop" title="shop" tabindex="0" target="_self" rel="noopener">
+<img src="img\shop.png" alt="Shop" width="60" height="60">
+</a>
+<div id="resetBtn" role="button" tabindex="0" aria-label="Reset card positions" title="Reset positions">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/>
+  </svg>
+</div>
+
+<!-- Plain location text -->
+<div id="locationText">LOCATION</div>
+
+<!-- Papers -->
+<div class="paper" style="top: 150px; left: 100px;" data-img="img/location2.jpg">
+  <h2>PHILIPPINES</h2>
+  <p>136-B Cabatuan Street Caloocan, Philippines</p>
+  <p>MONDAY - SUNDAY</p>
+  <p><strong>Hours:</strong> 9:00AM - 10:00PM</p>
+</div>
+<div class="paper" style="top: 150px; left: 450px;" data-img="img/location.jpg">
+  <h2>136-B </h2>
+  <p>MONDAY - SUNDAY</p>
+  <p>EVERYDAY!</p>
+  <p><strong>Hours:</strong> 9:00AM - 10:00PM</p>
+</div>
+<div class="paper" style="top: 150px; left: 800px;" data-img="img/location1.jpg">
+  <h2>Cabatuan Street </h2>
+  <p>MONDAY - SUNDAY</p>
+  <p>EVERYDAY!</p>
+  <p><strong>Hours:</strong> 9:00AM - 10:00PM</p>
+</div>
+<div class="paper" style="top: 150px; left: 1125px;" data-img="img/location3.jpg">
+  <h2>Caloocan City</h2>
+  <p>MONDAY - SUNDAY</p>
+  <p>EVERYDAY!</p>
+  <p><strong>Hours:</strong> 9:00AM - 10:00PM</p>
+</div>
+
+
+<div class="paper" style="top: 530px; left: 100px;" 
+     data-iframe="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3859.955653343154!2d120.9879923!3d14.6372371!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7d3863348f7%3A0xf73e0bd1fdfb012a!2sEC%20Carbon%20Fibers%20and%20Motor%20Parts!5e0!3m2!1sen!2sph!4v1685690000000!5m2!1sen!2sph">
+  <h2>Google Map</h2>
+  <p>136-B Cabatuan Street Caloocan, Philippines</p>
+  <p>MONDAY - SUNDAY</p>
+  <p><strong>Hours:</strong> 9:00AM - 10:00PM</p>
+</div>
+
+<!-- Chat bubble -->
+<button aria-label="Chat support" onclick="openModal()" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-black text-white flex items-center justify-center shadow-lg">
+  <i class="fas fa-comment-alt text-xl"></i>
+</button>
+
+<!-- Modal Background -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+  <div class="bg-black border border-gray-600 rounded-lg p-6 max-w-md w-full relative text-white">
+    <button onclick="closeModal()" class="absolute top-2 right-3 text-white text-xs tracking-wide">CLOSE</button>
+    <h1 class="text-center text-2xl font-bold mb-4 tracking-wide">Email Us!</h1>
+    <p class="text-center text-base mb-8 tracking-wide">Let us know how we can assist you today.<br />We’d love to hear from you!</p>
+    
+    <form id="friendForm" class="space-y-6">
+      <div>
+        <label for="name" class="block text-sm font-semibold mb-1 tracking-wide">Name<span class="text-red-600">*</span></label>
+        <input id="name" name="name" type="text" placeholder="Type your name"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1 tracking-wide">Email<span class="text-red-600">*</span></label>
+        <input id="email" name="email" type="email" placeholder="Type your email"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-semibold mb-1 tracking-wide">Message<span class="text-red-600">*</span></label>
+        <textarea id="message" name="message" placeholder="Your Message" required
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"></textarea>
+      </div>
+      <button type="submit" class="bg-white text-black text-sm font-normal px-4 py-2 rounded tracking-wide w-full">SUBMIT</button>
+    </form>
+
+    <div class="mt-8 text-sm text-center space-y-2">
+      <p><i class="fas fa-phone-alt mr-2"></i>+63 908 546 6027</p>
+      <p><i class="fas fa-envelope mr-2"></i><a href="mailto:eccarbon@email.com" class="underline">eccarbon@email.com</a></p>
+      <p><i class="fab fa-facebook-f mr-2"></i>
+        <a href="https://www.facebook.com/EC.CarbonFibersMotorParts" target="_blank" class="underline">
+          facebook.com/EC.CarbonFibersMotorParts
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script>
+  function openModal() {
+    document.getElementById("modal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal").classList.add("hidden");
+  }
+
+  function toggleAnswer(button) {
+    const answer = button.nextElementSibling;
+    answer.classList.toggle("hidden");
+    const icon = button.querySelector("i");
+    icon.classList.toggle("fa-chevron-down");
+    icon.classList.toggle("fa-chevron-up");
+  }
+
+  document.getElementById("friendForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = encodeURIComponent("Mailing List Signup");
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:erik08delacruz13@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+<script>
+  const papers = document.querySelectorAll('.paper');
+  let draggingPaper = null;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  papers.forEach(paper => {
+    paper.dataset.originalTop = paper.style.top;
+    paper.dataset.originalLeft = paper.style.left;
+  });
+
+ const popupMap = new Map();
+papers.forEach(paper => {
+  let popup;
+  if (paper.hasAttribute('data-iframe')) {
+    popup = document.createElement('iframe');
+    popup.classList.add('popupImage');
+    popup.src = paper.getAttribute('data-iframe');
+    popup.width = 750;
+    popup.height = 500;
+    popup.style.border = "3px solid #222";
+    popup.style.borderRadius = "10px";
+    popup.style.boxShadow = "0 6px 15px rgba(0,0,0,0.25)";
+    popup.style.display = "none";
+    popup.style.pointerEvents = "none";
+    popup.allowFullscreen = true;
+    popup.referrerPolicy = "no-referrer-when-downgrade";
+  } else {
+    popup = document.createElement('img');
+    popup.classList.add('popupImage');
+    popup.src = paper.getAttribute('data-img');
+  }
+  document.body.appendChild(popup);
+  popupMap.set(paper, popup);
+});
+
+  function positionPopup(paperElement, popupElement) {
+    const overlapAmount = 150;
+    const paperRect = paperElement.getBoundingClientRect();
+    const popupWidth = popupElement.offsetWidth || 750;
+    const popupHeight = popupElement.offsetHeight || 500;
+    const spaceRight = window.innerWidth - paperRect.right;
+    const spaceLeft = paperRect.left;
+    let imgTop = paperRect.top;
+    if (imgTop + popupHeight > window.innerHeight) {
+      imgTop = window.innerHeight - popupHeight - 10;
+    }
+    if (imgTop < 10) imgTop = 10;
+    let imgLeft;
+    if (spaceRight > popupWidth - overlapAmount) {
+      imgLeft = paperRect.right - overlapAmount;
+    } else if (spaceLeft > popupWidth - overlapAmount) {
+      imgLeft = paperRect.left - popupWidth + overlapAmount;
+    } else {
+      imgLeft = paperRect.right;
+    }
+    if (imgLeft < 10) imgLeft = 10;
+    if (imgLeft + popupWidth > window.innerWidth - 10) {
+      imgLeft = window.innerWidth - popupWidth - 10;
+    }
+    popupElement.style.left = imgLeft + 'px';
+    popupElement.style.top = imgTop + 'px';
+  }
+
+  papers.forEach(paper => {
+    paper.addEventListener('mousedown', e => {
+      draggingPaper = paper;
+      const rect = paper.getBoundingClientRect();
+      offsetX = e.clientX - rect.left;
+      offsetY = e.clientY - rect.top;
+      popupMap.forEach((popup, p) => {
+        if (p === draggingPaper) {
+          popup.style.display = 'block';
+          popup.style.zIndex = 9998;
+        } else {
+          popup.style.display = 'none';
+        }
+      });
+      paper.style.cursor = 'grabbing';
+      paper.style.zIndex = 9999;
+      positionPopup(paper, popupMap.get(paper));
+      e.preventDefault();
+    });
+  });
+
+  document.addEventListener('mousemove', e => {
+    if (!draggingPaper) return;
+    let newLeft = e.pageX - offsetX;
+    let newTop = e.pageY - offsetY;
+    const paperRect = draggingPaper.getBoundingClientRect();
+    newLeft = Math.min(Math.max(newLeft, 0), window.innerWidth - paperRect.width);
+    newTop = Math.min(Math.max(newTop, 0), document.body.scrollHeight - paperRect.height);
+    draggingPaper.style.left = newLeft + 'px';
+    draggingPaper.style.top = newTop + 'px';
+    positionPopup(draggingPaper, popupMap.get(draggingPaper));
+    e.preventDefault();
+  });
+
+  document.addEventListener('mouseup', e => {
+    if (draggingPaper) {
+      draggingPaper.style.cursor = 'grab';
+      draggingPaper.style.zIndex = 20;
+      popupMap.get(draggingPaper).style.display = 'none';
+      draggingPaper = null;
+    }
+  });
+
+  const resetBtn = document.getElementById('resetBtn');
+  resetBtn.addEventListener('click', () => {
+    papers.forEach(paper => {
+      paper.classList.add('resetting');
+      paper.style.left = paper.dataset.originalLeft;
+      paper.style.top = paper.dataset.originalTop;
+      const onTransitionEnd = () => {
+        paper.classList.remove('resetting');
+        paper.removeEventListener('transitionend', onTransitionEnd);
+      };
+      paper.addEventListener('transitionend', onTransitionEnd);
+    });
+  });
+  resetBtn.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      resetBtn.click();
+    }
+  });
+
+  // Fade-in animation on page load
+  window.addEventListener('DOMContentLoaded', () => {
+    document.body.style.opacity = '0';
+    setTimeout(() => {
+      document.body.style.transition = 'opacity 1s ease';
+      document.body.style.opacity = '1';
+    }, 10);
+  });
+</script>
+
+</body>
+</html>

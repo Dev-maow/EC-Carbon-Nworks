@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>EC Carbon Nworks - Products</title>
+<link rel="icon" type="image/png" href="img/2.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Roboto+Mono&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+
+  <style>
+    body {
+    font-family: 'Quicksand', sans-serif;
+      background: #ffffff;
+      margin: 0;
+      padding: 0;
+    }
+        .header {
+    font-family: 'Fredoka One', cursive;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 50px;
+    color: #000;
+    user-select: none;
+    pointer-events: none;
+    max-width: 1600px;
+  }
+    .modal-font {
+      font-family: 'Montserrat', sans-serif;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      margin-top: 80px;
+    }
+    .product {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin: 10px;
+      padding: 15px;
+      width: 200px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .product:hover {
+      transform: scale(1.05);
+    }
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+    }
+    .product button {
+      background-color: #ce3737;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      margin-top: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .product button:hover {
+      background-color: #218838;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      
+      background-color: rgba(0,0,0,0.5);
+    }
+    .modal-content {
+      background-color: #fff;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      position: relative;
+    }
+    .modal img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .close {
+      color: #aaa;
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .close:hover {
+      color: black;
+    }
+    header.site-header {
+      position: fixed;
+      top: 1;
+      left: 0;
+      right: 0;
+      height: 120px;
+  background-color: transparent;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10001;
+      padding: 0 60px;
+      box-sizing: border-box;
+    }
+    header.site-header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-size: 50px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    #productstext {
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      font-size: 24px;
+      color: #222;
+      margin-top: 150px;
+
+    }
+    #cartIcon img {
+      width: 50px;
+      height: 50px;
+    }
+
+    #cartIcon {
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      z-index: 10003;
+      color: #fff;
+    }
+    #cartCount {
+      background: red;
+      color: white;
+      font-size: 12px;
+      border-radius: 50%;
+      padding: 2px 6px;
+      margin-left: 5px;
+    }
+    #cartItems {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+      margin: 10px 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    #cartItems li {
+      padding: 5px 0;
+      border-bottom: 1px solid #ccc;
+    }
+    #placeOrderBtn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #007c30;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    #placeOrderBtn:hover {
+      background-color: #0056b3;
+    }
+    #homeLink {
+    position: fixed;
+    top: 20px;
+    left: 15px;
+    width: 60px;
+    height: 60px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  #homeLink svg {
+    fill: currentColor;
+    width: 28px;
+    height: 28px;
+    transition: fill 0.3s ease;
+  }
+  #homeLink:hover svg {
+    fill: #aaa;
+  }
+  #homeLink:focus {
+    outline: 2px solid #aaa;
+    outline-offset: 2px;
+  }
+  #shopLink {
+    position: fixed;
+    top: 20px;
+    right: 15px;
+    width: 60px;
+    height: 60px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  #shopLink svg {
+    fill: currentColor;
+    width: 28px;
+    height: 28px;
+    transition: fill 0.3s ease;
+  }
+  #shopLink:hover svg {
+    fill: #aaa;
+  }
+  #shopLink:focus {
+    outline: 2px solid #aaa;
+    outline-offset: 2px;
+  }
+  </style>
+</head>
+<body class="bg-white text-black relative min-h-screen flex flex-col modal-font">
+
+
+  <header class="site-header" role="banner">
+<div class="header">EC CARBON NWORKS</div>
+  </header>
+
+<a href="index.html" id="homeLink" aria-label="Home" title="Home" tabindex="0" target="_self" rel="noopener">
+<img src="img\home.png" alt="Home" width="60" height="60">
+</a>
+<a href="products.html" id="shopLink" aria-label="Shop" title="shop" tabindex="0" target="_self" rel="noopener">
+<img src="img\shop.png" alt="Shop" width="60" height="60">
+</a>
+
+<div id="cartIcon" title="View Cart" aria-label="View Cart" tabindex="0">
+  <img src="img/cart.png" alt="Cart" width="32" height="32" />
+  <span id="cartCount">0</span>
+</div>
+
+
+  <div id="productstext">PRODUCTS</div>
+
+  <div class="container" id="productContainer"></div>
+
+  
+  <!-- Product Modal -->
+  <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()" role="button" aria-label="Close modal">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <img id="modalImage" src="" alt="" />
+      <p id="modalPrice"></p>
+      <p id="modalDescription"></p>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modal-content">
+      <span class="close" onclick="closeCart()" role="button" aria-label="Close cart">&times;</span>
+      <h3 id="cartTitle">Your Cart</h3>
+      <ul id="cartItems"></ul>
+      <p><strong>Total:</strong> <span id="cartTotal">₱0.00</span></p>
+
+<label for="paymentMethod" class="block text-left mt-4 mb-2 font-semibold">Payment Method:</label>
+<select id="paymentMethod" class="w-full p-2 border rounded">
+  <option value="gcash">GCash</option>
+  <option value="paymaya">PayMaya</option>
+  <option value="cod">Cash on Delivery</option>
+</select>
+
+<button id="placeOrderBtn" class="mt-4">Place Order</button>
+    </div>
+  </div>
+<!-- Chat bubble -->
+<button aria-label="Chat support" onclick="openModal()" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-black text-white flex items-center justify-center shadow-lg">
+  <i class="fas fa-comment-alt text-xl"></i>
+</button>
+
+<!-- Modal Background -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+  <div class="bg-black border border-gray-600 rounded-lg p-6 max-w-md w-full relative text-white">
+    <button onclick="closeModal()" class="absolute top-2 right-3 text-white text-xs tracking-wide">CLOSE</button>
+    <h1 class="text-center text-2xl font-bold mb-4 tracking-wide">Email Us!</h1>
+    <p class="text-center text-base mb-8 tracking-wide">Let us know how we can assist you today.<br />We’d love to hear from you!</p>
+    
+    <form id="friendForm" class="space-y-6">
+      <div>
+        <label for="name" class="block text-sm font-semibold mb-1 tracking-wide">Name<span class="text-red-600">*</span></label>
+        <input id="name" name="name" type="text" placeholder="Type your name"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1 tracking-wide">Email<span class="text-red-600">*</span></label>
+        <input id="email" name="email" type="email" placeholder="Type your email"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-semibold mb-1 tracking-wide">Message<span class="text-red-600">*</span></label>
+        <textarea id="message" name="message" placeholder="Your Message" required
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"></textarea>
+      </div>
+      <button type="submit" class="bg-white text-black text-sm font-normal px-4 py-2 rounded tracking-wide w-full">SUBMIT</button>
+    </form>
+
+    <div class="mt-8 text-sm text-center space-y-2">
+      <p><i class="fas fa-phone-alt mr-2"></i>+63 908 546 6027</p>
+      <p><i class="fas fa-envelope mr-2"></i><a href="mailto:eccarbon@email.com" class="underline">eccarbon@email.com</a></p>
+      <p><i class="fab fa-facebook-f mr-2"></i>
+        <a href="https://www.facebook.com/EC.CarbonFibersMotorParts" target="_blank" class="underline">
+          facebook.com/EC.CarbonFibersMotorParts
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script>
+  function openModal() {
+    document.getElementById("modal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal").classList.add("hidden");
+  }
+
+  function toggleAnswer(button) {
+    const answer = button.nextElementSibling;
+    answer.classList.toggle("hidden");
+    const icon = button.querySelector("i");
+    icon.classList.toggle("fa-chevron-down");
+    icon.classList.toggle("fa-chevron-up");
+  }
+
+  document.getElementById("friendForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = encodeURIComponent("Mailing List Signup");
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:erik08delacruz13@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+<script>
+  // ====== Set your product data here =======
+  const products = [
+  {
+    title: "Carbon Fiber Mirrors",
+    price: "₱3,500.00",
+    image: "products img/item2.png",
+    description: "Lightweight and aerodynamic mirrors that reduce wind drag while providing a sleek, sporty look."
+  },
+  {
+    title: "Carbon Fiber Handlebar",
+    price: "₱2,500.00",
+    image: "products img/item1.png",
+    description: "Durable, vibration-reducing handlebar made from high-strength carbon fiber for improved control and comfort."
+  },
+  {
+    title: "Carbon Fiber Radiator Cover",
+    price: "₱4,600.00",
+    image: "products img/item15.png",
+    description: "Stylish and protective cover that shields your radiator while enhancing airflow and aesthetics."
+  },
+  {
+    title: "Carbon Fiber Swingarm Cover",
+    price: "₱7,000.00",
+    image: "products img/item14.png",
+    description: "Provides swingarm protection from debris and scratches, while giving your bike a race-inspired finish."
+  },
+  {
+    title: "Carbon Fiber Fork Guards",
+    price: "₱4,200.00",
+    image: "products img/item13.png",
+    description: "Protects your front forks from damage and wear with ultra-light, impact-resistant carbon fiber."
+  },
+  {
+    title: "Carbon Fiber Clutch Cover",
+    price: "₱3,500.00",
+    image: "products img/item12.png",
+    description: "High-performance cover that resists heat and abrasion, designed for both style and engine safety."
+  },
+  {
+    title: "Carbon Fiber Fairing Kits",
+    price: "₱12,000.00",
+    image: "products img/item11.png",
+    description: "Complete body kit replacement for sportbikes, offering weight savings and aggressive custom styling."
+  },
+  {
+    title: "Carbon Fiber Gas Tank Cover",
+    price: "₱6,800.00",
+    image: "products img/item10.png",
+    description: "Protects your fuel tank while adding a premium carbon fiber touch to your motorcycle's profile."
+  },
+  {
+    title: "Carbon Fiber Air Intake Cover",
+    price: "₱5,000.00",
+    image: "products img/item9.png",
+    description: "Increases airflow efficiency and gives your intake system a performance-grade carbon finish."
+  },
+  {
+    title: "Carbon Fiber Chain Guard",
+    price: "₱3,000.00",
+    image: "products img/item8.png",
+    description: "Shields your chain and surrounding components from debris while reducing weight and drag."
+  },
+  {
+    title: "Carbon Fiber Frame Cover",
+    price: "₱7,200.00",
+    image: "products img/item7.png",
+    description: "Adds extra protection and race-inspired styling to your frame without compromising weight."
+  },
+  {
+    title: "Carbon Fiber Seat Cowl",
+    price: "₱6,500.00",
+    image: "products img/item6.png",
+    description: "Replaces the passenger seat for a single-rider look with enhanced aerodynamics and style."
+  },
+  {
+    title: "Carbon Fiber Rear Fender",
+    price: "₱4,800.00",
+    image: "products img/item5.png",
+    description: "Protects your bike and rider from rear wheel debris with a strong, lightweight carbon shield."
+  },
+  {
+    title: "Carbon Fiber Front Fender",
+    price: "₱5,500.00",
+    image: "products img/item4.png",
+    description: "Reduces weight and improves handling while giving your front end a refined carbon aesthetic."
+  },
+  {
+    title: "Carbon Fiber Exhaust Cover",
+    price: "₱4,000.00",
+    image: "products img/item3.png",
+    description: "Protects from heat and scratches, adds race-bike appeal, and withstands high exhaust temperatures."
+  }
+];
+
+
+  const cart = [];
+
+  const container = document.getElementById("productContainer");
+
+  // Render products on the page
+  products.forEach((product, index) => {
+    const div = document.createElement("div");
+    div.className = "product";
+    div.innerHTML = `
+      <img src="${product.image}" alt="${product.title}">
+      <h4>${product.title}</h4>
+      <p>${product.price}</p>
+      <button onclick="addToCart(event, ${index})">Add to Cart</button>
+      <button style="margin-left: 5px; background-color: #007c30;" onclick="buyNow(event, ${index})">Buy Now</button>
+    `;
+    div.onclick = () => showDetails(index);
+    container.appendChild(div);
+  });
+
+  // Show product details in modal
+  function showDetails(index) {
+    const p = products[index];
+    document.getElementById("modalTitle").textContent = p.title;
+    document.getElementById("modalImage").src = p.image;
+    document.getElementById("modalImage").alt = p.title;
+    document.getElementById("modalPrice").textContent = p.price;
+    document.getElementById("modalDescription").textContent = p.description;
+    document.getElementById("productModal").style.display = "block";
+  }
+
+  function closeModal() {
+    document.getElementById("productModal").style.display = "none";
+  }
+
+  // Add product to cart — alert removed here
+  function addToCart(event, index) {
+    event.stopPropagation();
+    const product = products[index];
+    cart.push(product);
+    updateCartCount();
+  }
+
+  // Update cart icon count
+  function updateCartCount() {
+    document.getElementById("cartCount").textContent = cart.length;
+  }
+
+  // Show cart modal
+  function showCart() {
+    const cartItems = document.getElementById("cartItems");
+    cartItems.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+      cartItems.innerHTML = "<li>Your cart is empty.</li>";
+    } else {
+      cart.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = `${item.title} - ${item.price}`;
+        cartItems.appendChild(li);
+        // Remove commas and currency symbol to parse number
+        const priceNum = parseFloat(item.price.replace(/₱|,/g, ""));
+        total += isNaN(priceNum) ? 0 : priceNum;
+      });
+    }
+
+    document.getElementById("cartTotal").textContent = `₱${total.toFixed(2)}`;
+    document.getElementById("cartModal").style.display = "block";
+  }
+
+  function closeCart() {
+    document.getElementById("cartModal").style.display = "none";
+  }
+
+  // Place order button handler with updated alert message
+  document.getElementById("placeOrderBtn").addEventListener("click", () => {
+    if (cart.length === 0) {
+      alert("Your cart is empty!");
+      return;
+    }
+    alert("Thank you, your order has been successfully placed!");
+    cart.length = 0; // Clear cart
+    updateCartCount();
+    closeCart();
+  });
+
+  // Event listeners for showing and closing modals
+  document.getElementById("cartIcon").addEventListener("click", showCart);
+
+  window.onclick = function(event) {
+    const productModal = document.getElementById("productModal");
+    const cartModal = document.getElementById("cartModal");
+    if (event.target === productModal) closeModal();
+    if (event.target === cartModal) closeCart();
+  };
+
+  // Accessibility: open cart on Enter key on cart icon
+  document.getElementById("cartIcon").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      showCart();
+    }
+  });
+    const checkoutModal = document.getElementById("checkoutModal");
+
+// New functions injected below
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.classList.remove("opacity-0");
+  toast.classList.add("opacity-100");
+
+  setTimeout(() => {
+    toast.classList.remove("opacity-100");
+    toast.classList.add("opacity-0");
+  }, 2000);
+}
+
+function addToCart(event, index) {
+  event.stopPropagation();
+  const product = products[index];
+  const existing = cart.find(item => item.title === product.title);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ ...product, quantity: 1 });
+  }
+  updateCartCount();
+  showToast("Added to cart!");
+}
+
+function buyNow(event, index) {
+  event.stopPropagation();
+  const product = products[index];
+  cart.length = 0;
+  cart.push({ ...product, quantity: 1 });
+  updateCartCount();
+  showCart();
+}
+
+function showCart() {
+  const cartItems = document.getElementById("cartItems");
+  cartItems.innerHTML = "";
+  let total = 0;
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = "<li>Your cart is empty.</li>";
+  } else {
+    cart.forEach((item, i) => {
+      const priceNum = parseFloat(item.price.replace(/₱|,/g, ""));
+      const li = document.createElement("li");
+
+  li.innerHTML = `
+    ${item.title} - ₱${priceNum.toLocaleString()} 
+    <input type="number" min="1" value="${item.quantity}" 
+      style="width: 60px; margin-left: 10px;" 
+      onchange="updateQuantity(${i}, this.value)" />
+  `;
+      cartItems.appendChild(li);
+
+      total += priceNum * item.quantity;
+    });
+  }
+
+document.getElementById("cartTotal").textContent = `₱${total.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
+  document.getElementById("cartModal").style.display = "block";
+}
+
+function updateQuantity(index, newQty) {
+  const qty = parseInt(newQty);
+  if (!isNaN(qty) && qty > 0) {
+    cart[index].quantity = qty;
+    showCart();
+    updateCartCount();
+  }
+}
+
+
+</script>
+
+<div id="toast" class="fixed bottom-4 left-1/2 transform -translate-x-1/2 bg-black text-white px-4 py-2 rounded shadow-lg opacity-0 transition-opacity duration-300 z-50">
+  Added to cart!
+</div>
+</body>
+</html>

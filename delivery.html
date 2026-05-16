@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EC Carbon Nworks - Delivery</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" type="image/png" href="img/2.png">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Roboto+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Roboto Mono', monospace;
+    }
+    .header {
+      font-family: 'Fredoka One', cursive;
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      font-size: 50px;
+      color: #000;
+      user-select: none;
+      pointer-events: none;
+      max-width: 1600px;
+      padding-top: 1rem;
+    }
+    .modal-font {
+      font-family: 'Montserrat', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-white text-black relative min-h-screen flex flex-col modal-font" onload="openDeliveryModal()">
+
+<header class="flex justify-between items-center px-4 py-2">
+  <a href="index.html" class="fixed top-5 left-4 z-50">
+    <img src="img/home.png" alt="Home" width="60" height="60">
+  </a>
+  <div class="header">EC CARBON NWORKS</div>
+  <a href="products.html" class="fixed top-5 right-4 z-50">
+    <img src="img/shop.png" alt="Shop" width="60" height="60">
+  </a>
+</header>
+
+<main class="flex-grow p-1">
+  <div class="text-center mt-0">
+    <button onclick="openDeliveryModal()" class="bg-black text-white px-4 py-2 rounded shadow text-l">
+      Delivery / Pickup Option
+    </button>
+  </div>
+</main>
+
+<!-- Delivery Modal -->
+<div id="deliveryModal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center z-50 hidden">
+  <div class="bg-white rounded-lg shadow-lg max-w-xl w-full overflow-hidden">
+    <div class="px-6 pt-6 pb-4 text-center">
+      <h2 class="text-xl font-semibold text-black mb-4">Choose Delivery Method</h2>
+      <div class="flex flex-col gap-4">
+        <button onclick="showPickupInfo()" class="bg-gray-200 text-black px-4 py-2 rounded w-full">Pick Up</button>
+        <button onclick="showLalamoveForm()" class="bg-black text-white px-4 py-2 rounded w-full">Delivery via Lalamove</button>
+        <button onclick="closeDeliveryModal()" class="bg-red-100 text-black px-4 py-2 rounded w-full">Cancel</button>
+      </div>
+
+      <!-- Pickup Info -->
+      <div id="pickupSection" class="mt-6 hidden">
+        <h3 class="text-lg font-semibold mb-2">Visit Our Location</h3>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12984.648782057375!2d120.97653908029012!3d14.635541284567632!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b7d3863348f7%3A0xf73e0bd1fdfb012a!2sEC%20Carbon%20Fibers%20and%20Motor%20Parts!5e0!3m2!1sen!2sph!4v1749480670950!5m2!1sen!2sph" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <a href="https://waze.com/ul?ll=14.635541284567632,120.97653908029012" target="_blank" class="text-blue-600 underline block mt-2">Open in Waze</a>
+        <a href="https://maps.google.com/?q=EC+Carbon+Fibers+and+Motor+Parts" target="_blank" class="text-blue-600 underline block">Open in Google Maps</a>
+      </div>
+
+      <!-- Lalamove Form -->
+      <div id="lalamoveSection" class="mt-6 hidden text-left">
+        <label class="block text-sm font-semibold mb-1">Full Name</label>
+        <input id="customerName" type="text" placeholder="Enter your full name" class="w-full border border-gray-300 rounded-md py-2 px-3 mb-3" />
+
+        <label class="block text-sm font-semibold mb-1">Phone Number</label>
+        <input id="phoneNumber" type="text" placeholder="Enter your contact number" class="w-full border border-gray-300 rounded-md py-2 px-3 mb-3" />
+
+        <label class="block text-sm font-semibold mb-1">Address</label>
+        <input id="deliveryAddress" type="text" placeholder="Street address" class="w-full border border-gray-300 rounded-md py-2 px-3 mb-3" />
+
+        <label class="block text-sm font-semibold mb-1">Apt, Unit, Floor, etc. (optional)</label>
+        <input id="aptDetails" type="text" placeholder="e.g. Unit 3A, 2nd Floor" class="w-full border border-gray-300 rounded-md py-2 px-3 mb-3" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-sm font-semibold mb-1">Postcode</label>
+            <input id="postcode" type="text" class="w-full border border-gray-300 rounded-md py-2 px-3" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">City</label>
+            <input id="city" type="text" class="w-full border border-gray-300 rounded-md py-2 px-3" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold mb-1">Brgy</label>
+            <input id="Brgy" type="text" class="w-full border border-gray-300 rounded-md py-2 px-3" />
+          </div>
+        </div>
+
+        <button onclick="startShopping()" class="mt-4 bg-black text-white px-4 py-2 rounded w-full">Start Shopping</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Chat bubble -->
+<button aria-label="Chat support" onclick="openModal()" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-black text-white flex items-center justify-center shadow-lg">
+  <i class="fas fa-comment-alt text-xl"></i>
+</button>
+
+<!-- Modal Background -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+  <div class="bg-black border border-gray-600 rounded-lg p-6 max-w-md w-full relative text-white">
+    <button onclick="closeModal()" class="absolute top-2 right-3 text-white text-xs tracking-wide">CLOSE</button>
+    <h1 class="text-center text-2xl font-bold mb-4 tracking-wide">Email Us!</h1>
+    <p class="text-center text-base mb-8 tracking-wide">Let us know how we can assist you today.<br />We’d love to hear from you!</p>
+    
+    <form id="friendForm" class="space-y-6">
+      <div>
+        <label for="name" class="block text-sm font-semibold mb-1 tracking-wide">Name<span class="text-red-600">*</span></label>
+        <input id="name" name="name" type="text" placeholder="Type your name"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1 tracking-wide">Email<span class="text-red-600">*</span></label>
+        <input id="email" name="email" type="email" placeholder="Type your email"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-semibold mb-1 tracking-wide">Message<span class="text-red-600">*</span></label>
+        <textarea id="message" name="message" placeholder="Your Message" required
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"></textarea>
+      </div>
+      <button type="submit" class="bg-white text-black text-sm font-normal px-4 py-2 rounded tracking-wide w-full">SUBMIT</button>
+    </form>
+
+    <div class="mt-8 text-sm text-center space-y-2">
+      <p><i class="fas fa-phone-alt mr-2"></i>+63 908 546 6027</p>
+      <p><i class="fas fa-envelope mr-2"></i><a href="mailto:eccarbon@email.com" class="underline">eccarbon@email.com</a></p>
+      <p><i class="fab fa-facebook-f mr-2"></i>
+        <a href="https://www.facebook.com/EC.CarbonFibersMotorParts" target="_blank" class="underline">
+          facebook.com/EC.CarbonFibersMotorParts
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script>
+  function openModal() {
+    document.getElementById("modal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal").classList.add("hidden");
+  }
+
+  function toggleAnswer(button) {
+    const answer = button.nextElementSibling;
+    answer.classList.toggle("hidden");
+    const icon = button.querySelector("i");
+    icon.classList.toggle("fa-chevron-down");
+    icon.classList.toggle("fa-chevron-up");
+  }
+
+  document.getElementById("friendForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = encodeURIComponent("Mailing List Signup");
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:erik08delacruz13@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+<script>
+function openDeliveryModal() {
+  document.getElementById("deliveryModal").classList.remove("hidden");
+  document.getElementById("pickupSection").classList.add("hidden");
+  document.getElementById("lalamoveSection").classList.add("hidden");
+}
+function closeDeliveryModal() {
+  document.getElementById("deliveryModal").classList.add("hidden");
+}
+function showPickupInfo() {
+  document.getElementById("pickupSection").classList.remove("hidden");
+  document.getElementById("lalamoveSection").classList.add("hidden");
+}
+function showLalamoveForm() {
+  document.getElementById("pickupSection").classList.add("hidden");
+  document.getElementById("lalamoveSection").classList.remove("hidden");
+}
+function startShopping() {
+  const name = document.getElementById("customerName").value.trim();
+  const phone = document.getElementById("phoneNumber").value.trim();
+  const address = document.getElementById("deliveryAddress").value.trim();
+  if (!name || !phone || !address) {
+    alert("Please fill in your name, phone number, and address.");
+    return;
+  }
+  window.location.href = "products.html";
+}
+</script>
+
+
+<!-- Auto-Scrolling Customer Feedback Section -->
+<section class="py-8 mt-0">
+  <h2 class="text-2xl font-bold text-center text-red-800 mb-8">Customer Feedback & Delivery Proof</h2>
+  <div class="relative max-w-5xl mx-auto overflow-hidden">
+    <div id="carousel" class="flex transition-transform duration-700 ease-in-out">
+      <!-- Slides start -->
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Super fast delivery and good packaging!"</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️⭐️ — Juan D.</p>
+        <img src="img/delivery1.jpg" alt="Delivery 1" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Friendly staff and smooth pickup."</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️ — Maria S.</p>
+        <img src="img/delivery2.jpg" alt="Delivery 2" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Highly recommended. No delays!"</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️⭐️ — Alex P.</p>
+        <img src="img/delivery3.png" alt="Delivery 3" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Nice quality carbon parts!"</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️⭐️ — Sarah M.</p>
+        <img src="img/delivery4.jpg" alt="Delivery 4" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Delivered earlier than expected."</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️ — Carlo V.</p>
+        <img src="img/delivery5.jpg" alt="Delivery 5" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Easy to contact and responsive!"</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️⭐️ — Mei L.</p>
+        <img src="img/delivery6.jpg" alt="Delivery 6" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Second time ordering. Always smooth!"</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️⭐️ — Kenzo T.</p>
+        <img src="img/delivery7.jpg" alt="Delivery 7" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Product came as described. Love it!"</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️ — Liza R.</p>
+        <img src="img/delivery8.jpg" alt="Delivery 8" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Perfect for my motorcycle build!"</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️⭐️ — RJ G.</p>
+        <img src="img/delivery9.jpg" alt="Delivery 9" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <div class="min-w-full px-6 text-center">
+        <p class="text-lg italic text-red-700">"Delivered safely and on time!"</p>
+        <p class="mt-2 font-semibold text-red-900">⭐️⭐️⭐️⭐️⭐️ — Bea H.</p>
+        <img src="img/delivery10.jpg" alt="Delivery 10" class="mx-auto mt-4 rounded-lg shadow-lg max-h-[28rem] object-cover w-full max-w-4xl">
+      </div>
+      <!-- Slides end -->
+    </div>
+  </div>
+</section>
+
+
+<script>
+  let index = 0;
+  const carousel = document.getElementById('carousel');
+  const totalSlides = carousel.children.length;
+
+  setInterval(() => {
+    index = (index + 1) % totalSlides;
+    carousel.style.transform = `translateX(-${index * 100}%)`;
+  }, 3000); 
+</script>
+
+</body>
+</html>

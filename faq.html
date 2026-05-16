@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <title>EC Carbon Nworks - FAQ</title>
+  <link rel="icon" type="image/png" href="img/2.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Roboto+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Roboto Mono', monospace;
+    }
+    .header {
+      font-family: 'Fredoka One', cursive;
+      width: 100%;
+      text-align: center;
+      font-weight: 700;
+      font-size: 50px;
+      color: #000;
+      user-select: none;
+      pointer-events: none;
+      max-width: 1600px;
+      padding-top: 1rem;
+    }
+    .modal-font {
+      font-family: 'Montserrat', sans-serif;
+    }
+    #homeLink, #shopLink {
+      position: fixed;
+      top: 20px;
+      width: 60px;
+      height: 60px;
+      color: #fff;
+      cursor: pointer;
+      z-index: 10002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+    #homeLink {
+      left: 15px;
+    }
+    #shopLink {
+      right: 15px;
+    }
+    #homeLink svg, #shopLink svg {
+      fill: currentColor;
+      width: 28px;
+      height: 28px;
+      transition: fill 0.3s ease;
+    }
+    #homeLink:hover svg, #shopLink:hover svg {
+      fill: #aaa;
+    }
+    #homeLink:focus, #shopLink:focus {
+      outline: 2px solid #aaa;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="bg-white text-black relative min-h-screen flex flex-col modal-font">
+
+<header class="flex justify-between items-center px-4 py-2">
+  <a href="index.html" id="homeLink" aria-label="Home">
+    <img src="img/home.png" alt="Home" width="60" height="60">
+  </a>
+  <div class="header">EC CARBON NWORKS</div>
+  <a href="products.html" id="shopLink" aria-label="Shop">
+    <img src="img/shop.png" alt="Shop" width="60" height="60">
+  </a>
+</header>
+
+<main class="flex-grow px-6 pt-6 max-w-4xl mx-auto">
+  <h2 class="text-center text-2xl mb-8 select-none">FREQUENTLY ASKED QUESTIONS</h2>
+  <section class="space-y-4">
+    
+    <!-- FAQ Item -->
+    <div class="border border-gray-300 rounded">
+      <button onclick="toggleAnswer(this)" class="w-full text-left px-4 py-3 bg-gray-100 font-semibold flex justify-between items-center">
+        <span>What products do you offer?</span>
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="hidden px-4 py-2 text-sm text-gray-700 bg-white">
+        We specialize in carbon fiber parts and accessories for motorcycles including fairings, tank covers, and more.
+      </div>
+    </div>
+
+    <!-- FAQ Item -->
+    <div class="border border-gray-300 rounded">
+      <button onclick="toggleAnswer(this)" class="w-full text-left px-4 py-3 bg-gray-100 font-semibold flex justify-between items-center">
+        <span>Do you ship nationwide?</span>
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="hidden px-4 py-2 text-sm text-gray-700 bg-white">
+        Yes, we ship to all locations within the Philippines.
+      </div>
+    </div>
+
+    <!-- FAQ Item -->
+    <div class="border border-gray-300 rounded">
+      <button onclick="toggleAnswer(this)" class="w-full text-left px-4 py-3 bg-gray-100 font-semibold flex justify-between items-center">
+        <span>How can I order a custom part?</span>
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="hidden px-4 py-2 text-sm text-gray-700 bg-white">
+        You can send us a direct message on Facebook or email us your specifications. We'll get back to you with a quote.
+      </div>
+    </div>
+
+    <!-- FAQ Item -->
+    <div class="border border-gray-300 rounded">
+      <button onclick="toggleAnswer(this)" class="w-full text-left px-4 py-3 bg-gray-100 font-semibold flex justify-between items-center">
+        <span>What are your payment methods?</span>
+        <i class="fas fa-chevron-down"></i>
+      </button>
+      <div class="hidden px-4 py-2 text-sm text-gray-700 bg-white">
+        We accept GCash, bank transfers, and cash on delivery (COD) for select areas.
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<!-- Chat bubble -->
+<button aria-label="Chat support" onclick="openModal()" class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-black text-white flex items-center justify-center shadow-lg">
+  <i class="fas fa-comment-alt text-xl"></i>
+</button>
+
+<!-- Modal Background -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50 hidden">
+  <div class="bg-black border border-gray-600 rounded-lg p-6 max-w-md w-full relative text-white">
+    <button onclick="closeModal()" class="absolute top-2 right-3 text-white text-xs tracking-wide">CLOSE</button>
+    <h1 class="text-center text-2xl font-bold mb-4 tracking-wide">Email Us!</h1>
+    <p class="text-center text-base mb-8 tracking-wide">Let us know how we can assist you today.<br />We’d love to hear from you!</p>
+    
+    <form id="friendForm" class="space-y-6">
+      <div>
+        <label for="name" class="block text-sm font-semibold mb-1 tracking-wide">Name<span class="text-red-600">*</span></label>
+        <input id="name" name="name" type="text" placeholder="Type your name"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="email" class="block text-sm font-semibold mb-1 tracking-wide">Email<span class="text-red-600">*</span></label>
+        <input id="email" name="email" type="email" placeholder="Type your email"
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white" required />
+      </div>
+      <div>
+        <label for="message" class="block text-sm font-semibold mb-1 tracking-wide">Message<span class="text-red-600">*</span></label>
+        <textarea id="message" name="message" placeholder="Your Message" required
+          class="w-full rounded border border-gray-400 bg-black text-white px-3 py-2 text-sm placeholder-white focus:outline-none focus:ring-1 focus:ring-white"></textarea>
+      </div>
+      <button type="submit" class="bg-white text-black text-sm font-normal px-4 py-2 rounded tracking-wide w-full">SUBMIT</button>
+    </form>
+
+    <div class="mt-8 text-sm text-center space-y-2">
+      <p><i class="fas fa-phone-alt mr-2"></i>+63 908 546 6027</p>
+      <p><i class="fas fa-envelope mr-2"></i><a href="mailto:eccarbon@email.com" class="underline">eccarbon@email.com</a></p>
+      <p><i class="fab fa-facebook-f mr-2"></i>
+        <a href="https://www.facebook.com/EC.CarbonFibersMotorParts" target="_blank" class="underline">
+          facebook.com/EC.CarbonFibersMotorParts
+        </a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script>
+  function openModal() {
+    document.getElementById("modal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modal").classList.add("hidden");
+  }
+
+  function toggleAnswer(button) {
+    const answer = button.nextElementSibling;
+    answer.classList.toggle("hidden");
+    const icon = button.querySelector("i");
+    icon.classList.toggle("fa-chevron-down");
+    icon.classList.toggle("fa-chevron-up");
+  }
+
+  document.getElementById("friendForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const subject = encodeURIComponent("Mailing List Signup");
+    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}`);
+    window.location.href = `mailto:erik08delacruz13@gmail.com?subject=${subject}&body=${body}`;
+  });
+</script>
+
+</body>
+</html>
